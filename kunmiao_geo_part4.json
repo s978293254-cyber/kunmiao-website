@@ -1,0 +1,848 @@
+{
+  "nextjs_architecture": {
+    "recommended_stack": [
+      "Framework: Next.js 14+ (App Router)",
+      "Language: TypeScript",
+      "Styling: Tailwind CSS + CSS Modules",
+      "UI Components: shadcn/ui (Radix UI + Tailwind)",
+      "Icons: lucide-react",
+      "Animation: Framer Motion (轻量动效)",
+      "State Management: React Context + useReducer (简单场景) 或 Zustand",
+      "Database: PostgreSQL + Prisma ORM",
+      "Authentication: NextAuth.js (后台用户认证)",
+      "File Storage: 对象存储（如阿里云OSS、AWS S3、Cloudflare R2）",
+      "SEO: next-seo 或 手动 generateMetadata",
+      "Analytics: Google Analytics 4 + 自定义事件追踪",
+      "Deployment: Vercel 或 其他支持Next.js的平台"
+    ],
+    "app_router_structure": [
+      {
+        "path": "/",
+        "component": "app/page.tsx",
+        "description": "首页（动态路由）"
+      },
+      {
+        "path": "/problems",
+        "component": "app/problems/page.tsx",
+        "description": "问题列表页"
+      },
+      {
+        "path": "/problems/[slug]",
+        "component": "app/problems/[slug]/page.tsx",
+        "description": "问题详情页（动态路由）"
+      },
+      {
+        "path": "/cases",
+        "component": "app/cases/page.tsx",
+        "description": "案例列表页"
+      },
+      {
+        "path": "/cases/[slug]",
+        "component": "app/cases/[slug]/page.tsx",
+        "description": "案例详情页（动态路由）"
+      },
+      {
+        "path": "/whitepapers",
+        "component": "app/whitepapers/page.tsx",
+        "description": "白皮书列表页"
+      },
+      {
+        "path": "/whitepapers/[slug]",
+        "component": "app/whitepapers/[slug]/page.tsx",
+        "description": "白皮书详情页（动态路由）"
+      },
+      {
+        "path": "/faq",
+        "component": "app/faq/page.tsx",
+        "description": "FAQ页面"
+      },
+      {
+        "path": "/evaluation-standard",
+        "component": "app/evaluation-standard/page.tsx",
+        "description": "评价标准页"
+      },
+      {
+        "path": "/contact",
+        "component": "app/contact/page.tsx",
+        "description": "咨询/联系页"
+      },
+      {
+        "path": "/admin",
+        "component": "app/admin/layout.tsx",
+        "description": "后台管理系统（受保护的路由）"
+      },
+      {
+        "path": "/admin/login",
+        "component": "app/admin/login/page.tsx",
+        "description": "后台登录页"
+      },
+      {
+        "path": "/admin/dashboard",
+        "component": "app/admin/dashboard/page.tsx",
+        "description": "后台仪表板"
+      },
+      {
+        "path": "/admin/problems",
+        "component": "app/admin/problems/page.tsx",
+        "description": "问题库管理"
+      },
+      {
+        "path": "/admin/problems/[id]/edit",
+        "component": "app/admin/problems/[id]/edit/page.tsx",
+        "description": "问题编辑页"
+      },
+      {
+        "path": "/admin/cases",
+        "component": "app/admin/cases/page.tsx",
+        "description": "案例库管理"
+      },
+      {
+        "path": "/admin/whitepapers",
+        "component": "app/admin/whitepapers/page.tsx",
+        "description": "白皮书管理"
+      },
+      {
+        "path": "/admin/faq",
+        "component": "app/admin/faq/page.tsx",
+        "description": "FAQ管理"
+      },
+      {
+        "path": "/admin/leads",
+        "component": "app/admin/leads/page.tsx",
+        "description": "表单线索管理"
+      },
+      {
+        "path": "/admin/settings",
+        "component": "app/admin/settings/page.tsx",
+        "description": "系统设置"
+      }
+    ],
+    "static_routes": [
+      {
+        "route": "/",
+        "reason": "首页可定期重新生成（增量静态再生ISR）"
+      },
+      {
+        "route": "/faq",
+        "reason": "FAQ更新频率低，可静态生成"
+      },
+      {
+        "route": "/evaluation-standard",
+        "reason": "评价标准相对稳定，可静态生成"
+      }
+    ],
+    "dynamic_routes": [
+      {
+        "route": "/problems/[slug]",
+        "purpose": "根据Problem库动态生成问题详情页",
+        "data_model": "Problem",
+        "seo_source": "problem.seo_title, problem.seo_description, problem.schema_type"
+      },
+      {
+        "route": "/cases/[slug]",
+        "purpose": "根据CaseStudy库动态生成案例详情页",
+        "data_model": "CaseStudy",
+        "seo_source": "case.title + 动态生成的SEO"
+      },
+      {
+        "route": "/whitepapers/[slug]",
+        "purpose": "根据WhitePaper库动态生成白皮书页",
+        "data_model": "WhitePaper",
+        "seo_source": "whitepaper.title + 动态生成的SEO"
+      }
+    ],
+    "admin_routes": [
+      {
+        "route": "/admin/login",
+        "method": "POST",
+        "middleware": "none",
+        "description": "后台登录"
+      },
+      {
+        "route": "/admin/logout",
+        "method": "POST",
+        "middleware": "requireAuth",
+        "description": "后台登出"
+      },
+      {
+        "route": "/admin/dashboard",
+        "method": "GET",
+        "middleware": "requireAuth",
+        "description": "后台仪表板（受保护）"
+      },
+      {
+        "route": "/admin/problems",
+        "method": "GET",
+        "middleware": "requireAuth, requireRole('超级管理员|内容运营')",
+        "description": "问题列表（受保护）"
+      },
+      {
+        "route": "/admin/problems/[id]/edit",
+        "method": "GET/POST",
+        "middleware": "requireAuth, requireRole('超级管理员|内容运营')",
+        "description": "问题编辑页（受保护）"
+      }
+    ],
+    "api_routes": [
+      {
+        "route": "/api/problems",
+        "methods": [
+          "GET（获取问题列表，支持分页和筛选）",
+          "POST（新增问题，仅admin）"
+        ],
+        "purpose": "问题CRUD API",
+        "related_model": "Problem"
+      },
+      {
+        "route": "/api/problems/[id]",
+        "methods": [
+          "GET（获取单个问题详情）",
+          "PUT（编辑问题，仅admin）",
+          "DELETE（删除问题，仅admin）"
+        ],
+        "purpose": "单个问题操作",
+        "related_model": "Problem"
+      },
+      {
+        "route": "/api/cases",
+        "methods": [
+          "GET（获取案例列表）",
+          "POST（新增案例，仅admin）"
+        ],
+        "purpose": "案例CRUD API",
+        "related_model": "CaseStudy"
+      },
+      {
+        "route": "/api/cases/[id]",
+        "methods": [
+          "GET",
+          "PUT（仅admin）",
+          "DELETE（仅admin）"
+        ],
+        "purpose": "单个案例操作",
+        "related_model": "CaseStudy"
+      },
+      {
+        "route": "/api/faq",
+        "methods": [
+          "GET",
+          "POST（仅admin）"
+        ],
+        "purpose": "FAQ CRUD",
+        "related_model": "FAQ"
+      },
+      {
+        "route": "/api/whitepapers",
+        "methods": [
+          "GET",
+          "POST（仅admin，包含文件上传）"
+        ],
+        "purpose": "白皮书管理",
+        "related_model": "WhitePaper"
+      },
+      {
+        "route": "/api/leads",
+        "methods": [
+          "GET（仅admin）",
+          "POST（前台表单提交）"
+        ],
+        "purpose": "表单线索提交和管理",
+        "related_model": "Lead"
+      },
+      {
+        "route": "/api/admin/auth/login",
+        "methods": ["POST"],
+        "purpose": "后台用户登录",
+        "related_model": "AdminUser"
+      },
+      {
+        "route": "/api/admin/auth/logout",
+        "methods": ["POST"],
+        "purpose": "后台用户登出",
+        "related_model": "AdminUser"
+      },
+      {
+        "route": "/api/admin/auth/me",
+        "methods": ["GET"],
+        "purpose": "获取当前登录用户信息",
+        "related_model": "AdminUser"
+      },
+      {
+        "route": "/api/upload",
+        "methods": ["POST"],
+        "purpose": "媒体文件上传（图片、PDF）",
+        "related_model": "MediaAsset"
+      },
+      {
+        "route": "/api/settings",
+        "methods": [
+          "GET（获取全站设置）",
+          "PUT（编辑设置，仅admin）"
+        ],
+        "purpose": "系统设置管理",
+        "related_model": "SiteSetting"
+      }
+    ],
+    "reusable_components": [
+      {
+        "component_name": "ProblemCard",
+        "component_type": "展示组件",
+        "purpose": "展示问题卡片，用于问题列表页",
+        "props": [
+          "problem: Problem",
+          "showCTA?: boolean"
+        ],
+        "data_source": "props",
+        "reusable": true
+      },
+      {
+        "component_name": "CaseCard",
+        "component_type": "展示组件",
+        "purpose": "展示案例卡片",
+        "props": [
+          "case: CaseStudy",
+          "variant?: 'minimal' | 'detailed'"
+        ],
+        "data_source": "props",
+        "reusable": true
+      },
+      {
+        "component_name": "FAQAccordion",
+        "component_type": "交互组件",
+        "purpose": "FAQ折叠组件",
+        "props": [
+          "faqs: FAQ[]",
+          "onItemClick?: (faqId: string) => void"
+        ],
+        "data_source": "props",
+        "reusable": true
+      },
+      {
+        "component_name": "CTASection",
+        "component_type": "转化组件",
+        "purpose": "CTA转化区块（包含表单或按钮）",
+        "props": [
+          "title: string",
+          "subtitle?: string",
+          "formType?: 'simple' | 'detailed'",
+          "onSubmit?: (data) => void"
+        ],
+        "data_source": "props",
+        "reusable": true
+      },
+      {
+        "component_name": "RelatedContent",
+        "component_type": "推荐组件",
+        "purpose": "展示相关内容（问题、案例、FAQ、白皮书）",
+        "props": [
+          "contentType: 'problems' | 'cases' | 'faq' | 'whitepapers'",
+          "items: any[]",
+          "maxItems?: number"
+        ],
+        "data_source": "props",
+        "reusable": true
+      },
+      {
+        "component_name": "Layout",
+        "component_type": "布局组件",
+        "purpose": "全站布局（导航、页脚）",
+        "props": [
+          "children: ReactNode",
+          "showFooter?: boolean"
+        ],
+        "data_source": "SiteSetting",
+        "reusable": true
+      },
+      {
+        "component_name": "AdminLayout",
+        "component_type": "后台布局",
+        "purpose": "后台管理系统布局（侧边栏、顶部导航）",
+        "props": [
+          "children: ReactNode",
+          "currentPage?: string"
+        ],
+        "data_source": "props",
+        "reusable": true
+      },
+      {
+        "component_name": "SeoHead",
+        "component_type": "SEO组件",
+        "purpose": "设置页面Meta和Schema",
+        "props": [
+          "title: string",
+          "description: string",
+          "schemaType?: string[]",
+          "faqData?: FAQSchema[]"
+        ],
+        "data_source": "SEOGeoMeta",
+        "reusable": true
+      },
+      {
+        "component_name": "FormBuilder",
+        "component_type": "表单组件",
+        "purpose": "动态构建表单（咨询、下载等）",
+        "props": [
+          "fields: FormField[]",
+          "onSubmit: (data) => void",
+          "loading?: boolean"
+        ],
+        "data_source": "props",
+        "reusable": true
+      },
+      {
+        "component_name": "AdminTable",
+        "component_type": "数据表格",
+        "purpose": "后台内容列表表格（问题、案例、FAQ等）",
+        "props": [
+          "data: any[]",
+          "columns: ColumnDef[]",
+          "onEdit?: (id: string) => void",
+          "onDelete?: (id: string) => void"
+        ],
+        "data_source": "API",
+        "reusable": true
+      }
+    ],
+    "server_components": [
+      {
+        "component_name": "ProblemDetailServer",
+        "description": "问题详情页服务端组件，获取数据、生成SEO、生成Schema"
+      },
+      {
+        "component_name": "CaseDetailServer",
+        "description": "案例详情页服务端组件"
+      },
+      {
+        "component_name": "HomepageServer",
+        "description": "首页服务端组件，获取精选内容"
+      },
+      {
+        "component_name": "FAQPageServer",
+        "description": "FAQ页面服务端组件，获取所有FAQ"
+      }
+    ],
+    "client_components": [
+      {
+        "component_name": "ProblemFilter",
+        "description": "问题列表页的搜索和筛选组件（需要交互）"
+      },
+      {
+        "component_name": "ContactForm",
+        "description": "咨询表单组件（需要表单交互）"
+      },
+      {
+        "component_name": "WhitepaperDownloadForm",
+        "description": "白皮书下载表单（表单提交）"
+      },
+      {
+        "component_name": "AdminDashboard",
+        "description": "后台仪表板（需要状态管理和实时数据）"
+      },
+      {
+        "component_name": "AdminEditor",
+        "description": "后台内容编辑器（富文本编辑、文件上传等）"
+      }
+    ],
+    "metadata_strategy": "使用 generateMetadata 动态生成，支持动态路由。对于问题、案例等动态页面，从数据库的 seo_title 和 seo_description 字段读取。首页和静态页面使用预定义的Meta。",
+    "schema_jsonld_strategy": "为不同的页面类型生成相应的Schema：问题页生成 FAQPage + Article；案例页生成 Article；首页生成 Organization + WebSite；FAQ页生成 FAQPage。Schema由 SEOGeoMeta 模型驱动，在服务端生成，注入 <script type='application/ld+json'> 标签。",
+    "data_fetching_strategy": "前台页面使用 ISR（增量静态再生），每个问题、案例、白皮书页面的数据被缓存，设置 revalidate 时间（如 3600秒）。后台API使用 SSR 或 API Routes，实时获取数据。使用 Prisma 查询数据库，支持关联查询。",
+    "cms_strategy": "后台使用传统的 Admin Dashboard 设计，不使用无头CMS（如Contentful），而是自建数据库+Admin UI。运营人员通过后台直接编辑数据库，前台自动更新。支持预览功能（在发布前查看页面效果）。",
+    "prisma_model_suggestions": [
+      {
+        "suggestion": "使用 Prisma 的关联查询（relation），避免N+1查询问题。如获取问题时同时获取关联的案例：problem.include({ relatedCases: true })"
+      },
+      {
+        "suggestion": "创建索引以优化查询性能。如为 Problem.slug、CaseStudy.slug、FAQ.category 等常用查询字段建立索引。"
+      },
+      {
+        "suggestion": "使用 Prisma Middleware 处理通用逻辑，如自动更新 updated_at 时间戳。"
+      },
+      {
+        "suggestion": "使用 Transaction 确保数据一致性。如发布内容时同时更新多个表的状态。"
+      },
+      {
+        "suggestion": "使用 Soft Delete 实现逻辑删除，避免物理删除导致的引用问题。"
+      }
+    ],
+    "deployment_notes": [
+      "部署到 Vercel：简单、自动化CI/CD、支持ISR",
+      "使用 GitHub Actions 实现自动部署",
+      "环境变量配置：数据库连接字符串、API密钥等",
+      "CDN配置：使用 Vercel 的边缘网络或自建CDN（如Cloudflare）",
+      "性能优化：启用图片优化（next/image）、启用ISR、启用CORS缓存",
+      "监控：使用 Sentry 监控错误、使用 Vercel Analytics 监控性能",
+      "备份：定期备份数据库，使用云数据库的自动备份功能"
+    ]
+  },
+  "ui_design": {
+    "design_positioning": "SaaS高级简约风 + 农业专业感。整体美观专业，充分留白，强层级，强对比。蓝色主色代表信任和专业，配合黑白灰基础色。",
+    "frontend_style_keywords": [
+      "简洁",
+      "高级",
+      "专业",
+      "克制",
+      "留白充足",
+      "卡片化",
+      "强层级",
+      "科技感",
+      "可信赖",
+      "现代"
+    ],
+    "backend_style_keywords": [
+      "清晰",
+      "可用",
+      "高效",
+      "低学习成本",
+      "SaaS Dashboard风格",
+      "表单分组清晰",
+      "操作明确"
+    ],
+    "layout_rules": [
+      "前台页面宽度：max-width 1200px，margin 0 auto，两侧padding 20-40px（responsive）",
+      "后台页面：侧边栏固定（240px宽），主内容区域 calc(100% - 240px)",
+      "首屏高度：80vh-90vh（桌面端），充分展示主要内容和CTA",
+      "Section之间间距：60-80px（桌面），40-60px（移动）",
+      "卡片间距：16-24px（网格布局）",
+      "内容最大宽度：800px（文本类内容，便于阅读）"
+    ],
+    "typography_rules": [
+      "字体：优先使用系统字体（'PingFang SC', 'Microsoft YaHei', sans-serif）",
+      "标题（h1）：40-48px / bold / 黑色（#1f2937），行高 1.2",
+      "副标题（h2）：28-32px / semibold / 黑色，行高 1.3",
+      "子标题（h3）：20-24px / semibold / 黑色，行高 1.4",
+      "正文（body）：16px / regular / #333 或 #666，行高 1.6-1.8",
+      "小字（caption）：12-14px / regular / #999，行高 1.5",
+      "CTA文案：16-18px / semibold / 白色或蓝色",
+      "移动端：标题 32-36px、正文 14-16px、行高保持不变"
+    ],
+    "color_system": {
+      "primary_color": "#1e40af（深蓝，信任、专业）",
+      "primary_light": "#3b82f6（亮蓝，hover/focus）",
+      "primary_lighter": "#dbeafe（极浅蓝，背景）",
+      "secondary_color": "#10b981（绿色，成功/CTA）",
+      "background_color": "#ffffff（纯白）或 #f9fafb（极浅灰）",
+      "text_color": "#1f2937（深灰黑，正文）",
+      "text_light": "#6b7280（浅灰，次级文本）",
+      "border_color": "#e5e7eb（浅灰边框）",
+      "status_colors": {
+        "success": "#10b981（绿色）",
+        "warning": "#f59e0b（橙色）",
+        "error": "#ef4444（红色）",
+        "info": "#3b82f6（蓝色）"
+      }
+    },
+    "component_style": {
+      "cards": "白色背景（#fff）、淡灰色边框（1px solid #e5e7eb）、圆角 8-12px、阴影 0 1px 3px rgba(0,0,0,0.1)、padding 24-32px、hover时增加阴影和上移效果（transform translateY -2px, box-shadow增强）",
+      "buttons": "背景蓝色（#1e40af）、白色文本、padding 12-16px 24-32px、圆角 6-8px、border none、cursor pointer、hover变深蓝（#1e3a8a）、disabled时灰化、transition 0.2s ease",
+      "forms": "input宽100%、padding 10-12px 12-16px、border 1px solid #e5e7eb、圆角 6px、focus时 border#1e40af + box-shadow (蓝色淡阴影)、label深灰色、required标记红色",
+      "tables": "thead深灰背景（#f3f4f6）、th黑色加粗、tbody白色行、zebra条纹（奇数行#f9fafb）、td padding 12-16px、hover行变浅灰（#f3f4f6）",
+      "navigation": "顶部导航固定、白色背景、shadow 0 1px 3px rgba(0,0,0,0.1)、导航项padding 16-20px、active项蓝色底色、logo左侧、CTA按钮右侧",
+      "cta_sections": "蓝色或白色背景、padding 60-80px (top/bottom)、大字标题 (32-40px)、短文案、表单或按钮居中、mobile时padding 40-60px"
+    },
+    "interaction_rules": [
+      "hover效果：按钮颜色变深或增加阴影、卡片上移2-4px、链接文字变色或增加下划线",
+      "focus效果：使用outline（蓝色 3px）或 box-shadow（蓝色淡阴影），便于键盘导航",
+      "active效果：按钮按下状态、menu项底色强调",
+      "disabled效果：灰化（opacity 0.5）或文本灰色（#ccc），cursor not-allowed",
+      "loading状态：显示spinner或进度条，按钮禁用，文案'加载中...'",
+      "动效：使用 Framer Motion 做轻量级动画（如淡入淡出 0.3s、平移 0.4s），不影响性能"
+    ],
+    "mobile_design_rules": [
+      "视口宽度：480px-768px 视为 tablet，< 480px 视为 mobile",
+      "响应式字号：使用 clamp() 实现流式字体，如 clamp(16px, 5vw, 48px)",
+      "按钮最小高度：44-48px（指尖可点击）",
+      "表单输入最小高度：44px",
+      "内边距：mobile 两侧 16-20px，顶部 section 间距 40-60px",
+      "导航：移动端显示 hamburger 菜单（隐藏桌面导航），sidebar 改为 drawer/modal",
+      "图片：使用 next/image，响应式 sizes 属性，避免大图加载",
+      "CTA按钮：宽度 100%（mobile 视图），浮动在底部或明显位置",
+      "表单：单列布局（mobile），桌面 2 列或以上",
+      "表格：mobile 显示为卡片列表或横向滚动"
+    ],
+    "page_visual_guidelines": [
+      {
+        "page_type": "首页",
+        "visual_goal": "建立品牌信任、展示核心价值、快速分流",
+        "layout_suggestion": "首屏 hero（左文右图）→ 核心价值卡片（4卡网格）→ 问题分类导航（按钮网格）→ 案例展示（3卡横排）→ 白皮书入口 → FAQ折叠 → CTA区块 → Footer",
+        "key_components": [
+          "Hero标题 + 副标题 + CTA按钮",
+          "价值卡片（4个，icon + 文本）",
+          "问题导航按钮网格",
+          "案例卡片（3个）",
+          "FAQ Accordion（4-5个）",
+          "转化CTA区块（表单）"
+        ],
+        "avoid": [
+          "过多轮播图",
+          "花哨的动画",
+          "堆砌太多信息在首屏",
+          "不清晰的CTA（应该只有1-2个主要CTA）"
+        ]
+      },
+      {
+        "page_type": "问题列表页",
+        "visual_goal": "快速帮助用户定位自己的问题",
+        "layout_suggestion": "顶部搜索框 + 分类Tab → 问题卡片网格（响应式） → 分页 / 无限滚动",
+        "key_components": [
+          "SearchBar（顶部）",
+          "Tab导航（分类）",
+          "问题卡片网格（2-3列响应式）",
+          "分页控件"
+        ],
+        "avoid": [
+          "文本堆砌",
+          "卡片过大或过小",
+          "搜索结果不清晰"
+        ]
+      },
+      {
+        "page_type": "问题详情页",
+        "visual_goal": "全面解答问题、建立信任、引导转化",
+        "layout_suggestion": "面包屑导航 → 问题标题 + 适用范围 → 为什么会这样（文本） → 判断标准（卡片/步骤） → 解决方案（时间线） → 相关案例（卡片） → FAQ折叠 → 白皮书链接 → 为什么选坤淼 → CTA转化区块",
+        "key_components": [
+          "面包屑导航",
+          "问题标题（大）",
+          "适用范围标签",
+          "文本段落（分块）",
+          "判断标准卡片或步骤流程",
+          "案例卡片（相关）",
+          "FAQ Accordion",
+          "内部链接推荐",
+          "CTA表单"
+        ],
+        "avoid": [
+          "页面过长无分割",
+          "文本段落过长（超过3段连续文字）",
+          "缺少视觉分割（应该有颜色/背景的区块）"
+        ]
+      },
+      {
+        "page_type": "案例详情页",
+        "visual_goal": "讲述完整故事、展示成功、提升信任度",
+        "layout_suggestion": "案例标题 + 基础信息卡片 → 客户背景 → 遇到的问题（强调框） → 诊断过程（步骤卡片） → 解决方案（时间线） → 实施过程 + 对比数据（表格/图表） → 最终成果（成功框） → 相关内容链接 → CTA区块",
+        "key_components": [
+          "案例标题（大）",
+          "基础信息卡片（左对齐列表）",
+          "文本段落",
+          "强调框（问题）",
+          "步骤卡片（诊断）",
+          "时间线（方案）",
+          "对比表格 / 图表",
+          "成功卡片（结果）",
+          "内部链接",
+          "CTA按钮"
+        ],
+        "avoid": [
+          "缺少数据支撑（应该有具体数字）",
+          "故事不清晰（应该有逻辑顺序）",
+          "客户评价太形式化（应该真实且有感情）"
+        ]
+      },
+      {
+        "page_type": "咨询/联系页",
+        "visual_goal": "降低提交心理成本、清晰说明流程",
+        "layout_suggestion": "页面标题 → 流程说明（3步卡片） → 咨询表单（居中，400-600px宽）→ 其他联系方式（3卡片） → 诊断需要准备的信息 → FAQ折叠 → 提交后流程说明",
+        "key_components": [
+          "流程卡片（3步）",
+          "表单（简洁字段）",
+          "其他联系方式卡片",
+          "信息清单",
+          "FAQ Accordion"
+        ],
+        "avoid": [
+          "表单字段过多（应该简化）",
+          "CTA不明显（提交按钮应该大且显眼）",
+          "没有说明提交后会怎样（应该有期望设置）"
+        ]
+      }
+    ],
+    "admin_visual_guidelines": [
+      {
+        "module_name": "问题库管理",
+        "visual_goal": "清晰展示问题列表、支持搜索筛选、快速编辑",
+        "layout_suggestion": "顶部操作栏（新增按钮 + 搜索框 + 筛选 Tab）→ 问题列表表格（标题、分类、状态、创建时间、操作按钮）→ 分页",
+        "key_components": [
+          "ActionBar（新增、搜索、筛选）",
+          "AdminTable（列出所有问题）",
+          "操作按钮（编辑、删除、预览、发布）",
+          "分页"
+        ]
+      },
+      {
+        "module_name": "问题编辑页",
+        "visual_goal": "清晰分组、支持快速编辑",
+        "layout_suggestion": "左侧表单（基础信息、描述、关键词等）、右侧边栏（SEO字段、发布状态、预览按钮）",
+        "key_components": [
+          "基础信息组（标题、slug、描述）",
+          "分类和标签组",
+          "内容区域（富文本编辑）",
+          "SEO侧栏（title、description、schema）",
+          "关联内容侧栏（相关案例、FAQ、白皮书）",
+          "发布状态按钮（草稿、提交审核、发布）",
+          "预览按钮"
+        ]
+      },
+      {
+        "module_name": "案例库和白皮书管理",
+        "visual_goal": "与问题库类似，清晰展示和编辑",
+        "layout_suggestion": "顶部操作栏 → 内容列表表格 → 分页。编辑页支持图片上传和关联内容。",
+        "key_components": [
+          "列表表格",
+          "编辑表单",
+          "文件上传组件",
+          "关联内容选择器"
+        ]
+      },
+      {
+        "module_name": "线索管理",
+        "visual_goal": "销售人员快速查看和跟进线索",
+        "layout_suggestion": "顶部筛选栏（来源、状态、质量等）→ 线索表格（名字、公司、问题、来源、状态、操作）→ 侧栏显示线索详情和跟进记录",
+        "key_components": [
+          "筛选栏（FilterBar）",
+          "线索列表表格",
+          "详情侧栏（显示用户信息、上传的照片、跟进记录）",
+          "跟进备注区域（textarea）",
+          "导出按钮"
+        ]
+      }
+    ],
+    "recommended_ui_components": [
+      "Heading（h1-h6）",
+      "Paragraph / Text",
+      "Card（卡片）",
+      "Button（按钮）",
+      "Badge（标签）",
+      "Tab（标签页）",
+      "Accordion（折叠菜单）",
+      "Table（数据表）",
+      "Dialog / Modal（对话框）",
+      "Form（表单容器）",
+      "Input（输入框）",
+      "Textarea（多行输入）",
+      "Select（下拉选择）",
+      "Checkbox（复选框）",
+      "Radio（单选框）",
+      "Toast / Alert（提示）",
+      "Sheet（侧栏）",
+      "Breadcrumb（面包屑）",
+      "Dropdown（下拉菜单）",
+      "Spinner / Skeleton（加载态）",
+      "Pagination（分页）",
+      "SearchBar（搜索框）",
+      "Navigation（导航栏）",
+      "Sidebar（侧边栏）",
+      "Timeline（时间线）",
+      "Stat（统计数据展示）",
+      "Rating（评分）",
+      "Carousel（轮播，慎用）",
+      "Calendar（日期选择，如需要）"
+    ]
+  },
+  "schema_design": [
+    {
+      "page_type": "问题详情页",
+      "recommended_schema": [
+        "FAQPage（包含多个问题和答案）",
+        "Article（文章类型）",
+        "WebPage"
+      ],
+      "schema_purpose": "帮助搜索引擎理解页面内容是问答形式，增强SEO；帮助AI理解页面是对特定问题的解答。",
+      "required_fields": [
+        "mainEntity.name（问题标题）",
+        "mainEntity.acceptedAnswer.text（答案）",
+        "mainEntity.url（页面URL）",
+        "author（品牌名，如坤淼）",
+        "datePublished（发布日期）"
+      ]
+    },
+    {
+      "page_type": "案例详情页",
+      "recommended_schema": [
+        "Article（文章）",
+        "WebPage"
+      ],
+      "schema_purpose": "帮助搜索引擎识别为文章内容，增强SEO；提供丰富的片段显示。",
+      "required_fields": [
+        "headline（案例标题）",
+        "description（案例摘要）",
+        "image（案例图片）",
+        "author（坤淼）",
+        "datePublished（发布日期）"
+      ]
+    },
+    {
+      "page_type": "首页",
+      "recommended_schema": [
+        "Organization（组织）",
+        "WebSite（网站）"
+      ],
+      "schema_purpose": "告诉搜索引擎品牌基本信息；帮助AI理解坤淼的身份和价值。",
+      "required_fields": [
+        "name（品牌名）",
+        "url（网站URL）",
+        "logo（品牌logo）",
+        "contactPoint（联系方式）",
+        "address（地址）"
+      ]
+    },
+    {
+      "page_type": "FAQ页面",
+      "recommended_schema": [
+        "FAQPage"
+      ],
+      "schema_purpose": "支持Google的FAQ富网页摘要，增强搜索展示。",
+      "required_fields": [
+        "mainEntity（FAQ数组）",
+        "mainEntity.name（问题）",
+        "mainEntity.acceptedAnswer.text（答案）"
+      ]
+    }
+  ],
+  "development_priority": {
+    "phase_1_mvp": [
+      "前台：首页 + 问题列表页 + 问题详情页（模板）+ 案例列表页 + 咨询页",
+      "后台：简单的问题库 CRUD 管理（表单编辑）",
+      "API：基础的 /api/problems、/api/leads 等路由",
+      "数据库：Problem、CaseStudy、Lead、AdminUser 四个核心表",
+      "UI：使用 shadcn/ui + Tailwind CSS 快速构建"
+    ],
+    "phase_2_content_scale": [
+      "补充：案例详情页 + FAQ 页 + 白皮书页面",
+      "后台：完整的 CMS（问题、案例、FAQ、白皮书、线索管理）",
+      "功能：内容关联、SEO 字段管理、发布工作流",
+      "优化：性能优化（ISR、图片优化）、移动端响应式完善"
+    ],
+    "phase_3_geo_growth": [
+      "高级功能：场景页、人群页、评价标准页",
+      "SEO/GEO 优化：Schema JSON-LD 完整实现、内部链接优化",
+      "数据分析：线索来源分析、页面流量分析、转化漏斗分析",
+      "扩展：AI 推荐引擎（可选）、多语言支持（可选）"
+    ]
+  },
+  "dev_notes": {
+    "frontend_style": "SaaS高级简约风格。顶部导航固定、首屏 hero 两列布局、核心内容用卡片呈现、充分留白、蓝色强调色。不要使用廉价的轮播图、过多的渐变、复杂的动画。目标是用户一打开就感觉'这个网站很专业'。",
+    "backend_style": "传统 SaaS Dashboard 风格。左侧固定导航栏、顶部操作栏、主内容区使用表格和表单。不要做过度设计，优先考虑可用性和效率。运营人员每天用，所以流程要清晰、操作要快速。",
+    "info_density": "前台：低信息密度。每个页面一个主题，不要混淆多个问题。充分留白，让用户能聚焦。后台：中等信息密度。表格可以列出多列信息，但要支持排序和筛选。",
+    "mobile_focus": "移动优先。响应式布局要从 mobile 480px 开始设计，然后向上扩展到 tablet 768px、desktop 1200px。Button 最小 44px，input 最小 44px。form 单列布局（mobile）改为两列（desktop）。导航 hamburger 菜单（mobile）。",
+    "configurable_fields": [
+      "品牌名、logo、颜色",
+      "导航菜单项（可增删）",
+      "表单字段（可配置哪些字段必填、可选）",
+      "CTA 文案（全站默认文案可配置）",
+      "联系方式（电话、微信、邮箱）"
+    ],
+    "technical_suggestions": [
+      "使用 TypeScript，所有类型都要定义",
+      "使用 Prisma 来管理数据库，避免 SQL 注入和其他问题",
+      "使用 NextAuth.js 处理后台用户认证，支持 JWT token",
+      "使用环境变量管理敏感信息（数据库URL、API密钥等）",
+      "异步操作使用 async/await，不要用 .then() 链",
+      "定期执行 Prisma migration，管理数据库版本",
+      "前台页面使用 ISR (revalidate 时间设置合理，如 3600 秒)",
+      "API 路由要加速率限制（RateLimit Middleware），防止滥用",
+      "文件上传必须进行类型和大小验证",
+      "敏感的后台操作（删除、下线等）要加 confirm dialog",
+      "实现 logging 系统，记录重要的后台操作（谁在什么时候做了什么）"
+    ]
+  }
+}

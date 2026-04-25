@@ -1,0 +1,1670 @@
+{
+  "backend": {
+    "modules": [
+      {
+        "module_id": "bm001",
+        "module_name": "问题库管理",
+        "module_goal": "管理所有问题（核心、长尾、高意向、场景、人群等），坤淼运营人员通过后台新增、编辑、发布问题，持续优化问题地图",
+        "managed_content": [
+          "核心问题（15+）",
+          "长尾问题（30+）",
+          "问题分类",
+          "问题关联（场景、人群、案例、FAQ、白皮书）"
+        ],
+        "key_fields": [
+          "problem_id",
+          "problem_title",
+          "problem_slug",
+          "problem_description",
+          "problem_category",
+          "intent_level",
+          "applicable_users",
+          "applicable_scenarios",
+          "search_expressions",
+          "ai_query_patterns",
+          "problem_solution_summary",
+          "related_cases",
+          "related_faq",
+          "related_whitepapers",
+          "seo_title",
+          "seo_description",
+          "publish_status",
+          "created_at",
+          "updated_at"
+        ],
+        "main_actions": [
+          "新增问题",
+          "编辑问题",
+          "删除问题",
+          "预览问题页面",
+          "发布 / 草稿 / 下线",
+          "批量导入问题",
+          "搜索和筛选问题"
+        ],
+        "content_status_flow": [
+          "draft（草稿，仅运营可见）",
+          "review（待审核，编辑和审核员可见）",
+          "published（已发布，前台展示）",
+          "archived（已下线，前台不展示）"
+        ],
+        "related_frontend_pages": [
+          "/problems（问题列表页）",
+          "/problems/[problem_slug]（问题详情页）"
+        ]
+      },
+      {
+        "module_id": "bm002",
+        "module_name": "案例库管理",
+        "module_goal": "管理成功案例（辽宁番茄、濮阳丝瓜、内黄甜瓜等），通过案例展示坤淼的能力，支持与问题、场景的关联，提升信任度",
+        "managed_content": [
+          "案例标题",
+          "案例背景和问题",
+          "解决方案",
+          "执行过程",
+          "结果数据",
+          "客户评价",
+          "相关问题关联",
+          "相关场景关联"
+        ],
+        "key_fields": [
+          "case_id",
+          "case_title",
+          "case_slug",
+          "case_industry",
+          "case_location",
+          "case_year",
+          "customer_type",
+          "problem_faced",
+          "root_cause",
+          "solution_applied",
+          "process_description",
+          "result_summary",
+          "quantifiable_data",
+          "customer_testimonial",
+          "case_images",
+          "related_problems",
+          "related_scenarios",
+          "publish_status",
+          "featured",
+          "created_at",
+          "updated_at"
+        ],
+        "main_actions": [
+          "新增案例",
+          "编辑案例",
+          "删除案例",
+          "上传案例图片",
+          "预览案例页面",
+          "发布 / 草稿 / 下线",
+          "标记为'精选案例'（首页展示）",
+          "关联问题和场景"
+        ],
+        "content_status_flow": [
+          "draft",
+          "review",
+          "published",
+          "archived"
+        ],
+        "related_frontend_pages": [
+          "/cases（案例列表页）",
+          "/cases/[case_slug]（案例详情页）",
+          "首页案例展示模块"
+        ]
+      },
+      {
+        "module_id": "bm003",
+        "module_name": "场景库管理",
+        "module_goal": "管理业务场景（大面积死棵、低温黄叶、盐渍化、连作障碍、品种筛选等），每个场景聚合对应的问题、案例、FAQ，提供场景化解决方案",
+        "managed_content": [
+          "场景名称和描述",
+          "适用人群",
+          "核心问题",
+          "解决方案",
+          "相关案例",
+          "相关FAQ"
+        ],
+        "key_fields": [
+          "scenario_id",
+          "scenario_name",
+          "scenario_slug",
+          "scenario_description",
+          "scenario_context",
+          "applicable_users",
+          "core_problems",
+          "solution_framework",
+          "related_cases",
+          "related_faq",
+          "scenario_cta",
+          "publish_status",
+          "created_at",
+          "updated_at"
+        ],
+        "main_actions": [
+          "新增场景",
+          "编辑场景",
+          "删除场景",
+          "关联问题、案例、FAQ",
+          "预览场景页面",
+          "发布 / 草稿 / 下线"
+        ],
+        "content_status_flow": [
+          "draft",
+          "review",
+          "published",
+          "archived"
+        ],
+        "related_frontend_pages": [
+          "/scenarios（场景页面，如需要）"
+        ]
+      },
+      {
+        "module_id": "bm004",
+        "module_name": "白皮书管理",
+        "module_goal": "管理权威内容资产（根腐诊断手册、土壤改良指南、生理障碍诊断等），支持下载和表单留资，用于高阶转化",
+        "managed_content": [
+          "白皮书标题和摘要",
+          "白皮书文件（PDF）",
+          "相关问题关联",
+          "相关案例关联",
+          "下载表单配置"
+        ],
+        "key_fields": [
+          "whitepaper_id",
+          "whitepaper_title",
+          "whitepaper_slug",
+          "whitepaper_summary",
+          "whitepaper_file",
+          "whitepaper_cover_image",
+          "target_readers",
+          "core_framework",
+          "related_problems",
+          "related_cases",
+          "form_required_fields",
+          "publish_status",
+          "download_count",
+          "created_at",
+          "updated_at"
+        ],
+        "main_actions": [
+          "新增白皮书",
+          "编辑白皮书",
+          "删除白皮书",
+          "上传PDF文件",
+          "上传封面图片",
+          "配置下载表单",
+          "预览白皮书页面",
+          "发布 / 草稿 / 下线",
+          "查看下载统计"
+        ],
+        "content_status_flow": [
+          "draft",
+          "review",
+          "published",
+          "archived"
+        ],
+        "related_frontend_pages": [
+          "/whitepapers（白皮书列表页，如需要）",
+          "/whitepapers/[whitepaper_slug]（白皮书详情页）"
+        ]
+      },
+      {
+        "module_id": "bm005",
+        "module_name": "FAQ管理",
+        "module_goal": "管理常见问题和答案，支持分类、关联问题页、发布管理，前台展示在FAQ页和各问题详情页的相关FAQ模块",
+        "managed_content": [
+          "高频问题",
+          "简短答案和详细答案",
+          "问题分类",
+          "适用场景和人群",
+          "相关问题和案例链接"
+        ],
+        "key_fields": [
+          "faq_id",
+          "faq_question",
+          "faq_short_answer",
+          "faq_detailed_answer",
+          "faq_category",
+          "applicable_scenarios",
+          "applicable_users",
+          "related_problems",
+          "related_cases",
+          "display_on_frontend",
+          "display_on_faq_page",
+          "include_in_schema_faqpage",
+          "sort_order",
+          "publish_status",
+          "created_at",
+          "updated_at"
+        ],
+        "main_actions": [
+          "新增FAQ",
+          "编辑FAQ",
+          "删除FAQ",
+          "预览FAQ",
+          "发布 / 草稿 / 下线",
+          "调整排序（拖拽）",
+          "批量导入FAQ",
+          "关联问题和案例"
+        ],
+        "content_status_flow": [
+          "draft",
+          "review",
+          "published",
+          "archived"
+        ],
+        "related_frontend_pages": [
+          "/faq（FAQ页面）",
+          "/problems/[problem_slug]（问题详情页的相关FAQ模块）"
+        ]
+      },
+      {
+        "module_id": "bm006",
+        "module_name": "评价标准管理",
+        "module_goal": "管理行业评价标准（如'如何选择靠谱的大棚服务商'），展示坤淼符合这些标准的优势，建立行业权威地位",
+        "managed_content": [
+          "标准名称和描述",
+          "评价维度",
+          "每个维度的判断方法",
+          "好标准和差标准的对比",
+          "相关案例"
+        ],
+        "key_fields": [
+          "standard_id",
+          "standard_name",
+          "standard_slug",
+          "standard_description",
+          "applicable_scenarios",
+          "applicable_users",
+          "evaluation_dimensions",
+          "dimension_description",
+          "good_practices",
+          "bad_practices",
+          "related_cases",
+          "related_problems",
+          "publish_status",
+          "created_at",
+          "updated_at"
+        ],
+        "main_actions": [
+          "新增评价标准",
+          "编辑评价标准",
+          "删除评价标准",
+          "添加评价维度",
+          "预览评价标准页面",
+          "发布 / 草稿 / 下线"
+        ],
+        "content_status_flow": [
+          "draft",
+          "review",
+          "published",
+          "archived"
+        ],
+        "related_frontend_pages": [
+          "/evaluation-standard（评价标准页面）"
+        ]
+      },
+      {
+        "module_id": "bm007",
+        "module_name": "表单线索管理",
+        "module_goal": "管理来自前台咨询表单的用户线索，支持销售和运营人员跟进，分析线索来源、质量等，用于优化前台转化",
+        "managed_content": [
+          "用户基本信息（姓名、电话、微信）",
+          "公司信息",
+          "需求描述",
+          "来源信息（来自哪个页面、问题、场景）",
+          "线索状态",
+          "销售跟进记录",
+          "成交转化"
+        ],
+        "key_fields": [
+          "lead_id",
+          "lead_name",
+          "lead_phone",
+          "lead_wechat",
+          "lead_company",
+          "lead_location",
+          "lead_identity",
+          "lead_problem_description",
+          "lead_images_uploaded",
+          "source_page",
+          "source_problem",
+          "source_scenario",
+          "lead_status",
+          "lead_quality",
+          "assigned_to",
+          "followup_notes",
+          "converted_to_customer",
+          "submitted_at",
+          "updated_at"
+        ],
+        "main_actions": [
+          "查看所有线索",
+          "搜索和筛选线索（按来源、状态、质量等）",
+          "分配给销售人员",
+          "添加跟进备注",
+          "标记为'已转化'或'已淘汰'",
+          "导出线索列表（为销售服务）",
+          "统计线索数据（来源分析、转化率等）"
+        ],
+        "content_status_flow": [
+          "new（新线索）",
+          "contacted（已联系）",
+          "interested（有意向）",
+          "negotiating（洽谈中）",
+          "converted（已转化）",
+          "lost（已淘汰）"
+        ],
+        "related_frontend_pages": [
+          "/contact（咨询页表单来源）",
+          "各问题详情页的CTA表单来源"
+        ]
+      },
+      {
+        "module_id": "bm008",
+        "module_name": "内容关联管理",
+        "module_goal": "管理不同内容模块之间的关联关系（问题↔案例、问题↔FAQ、问题↔白皮书等），确保前台推荐的内容准确且有逻辑",
+        "managed_content": [
+          "问题 ↔ 案例关联",
+          "问题 ↔ FAQ关联",
+          "问题 ↔ 白皮书关联",
+          "问题 ↔ 场景关联",
+          "场景 ↔ 案例关联",
+          "案例 ↔ 人群关联"
+        ],
+        "key_fields": [
+          "relationship_id",
+          "source_type",
+          "source_id",
+          "target_type",
+          "target_id",
+          "relationship_type",
+          "relevance_score",
+          "created_at",
+          "updated_at"
+        ],
+        "main_actions": [
+          "在各模块编辑时，支持快速关联其他内容",
+          "查看全局关联图（可视化）",
+          "删除不相关的关联",
+          "调整关联的优先级（排序）"
+        ],
+        "content_status_flow": [
+          "N/A（关联不涉及发布状态，跟随源内容）"
+        ],
+        "related_frontend_pages": [
+          "问题详情页（显示相关案例、FAQ、白皮书）",
+          "案例详情页（显示相关问题、FAQ）"
+        ]
+      },
+      {
+        "module_id": "bm009",
+        "module_name": "SEO / GEO 字段管理",
+        "module_goal": "为前台页面配置SEO/GEO元数据，确保页面能被搜索引擎和AI正确理解和推荐",
+        "managed_content": [
+          "Meta Title / Description",
+          "主问题和长尾问题",
+          "用户搜索表达和AI提问表达",
+          "Schema JSON-LD类型",
+          "Canonical URL",
+          "Open Graph标签"
+        ],
+        "key_fields": [
+          "seo_geo_id",
+          "page_type",
+          "page_id",
+          "meta_title",
+          "meta_description",
+          "main_question",
+          "long_tail_questions",
+          "search_expressions",
+          "ai_query_patterns",
+          "schema_type",
+          "faq_schema_questions",
+          "canonical_url",
+          "og_title",
+          "og_description",
+          "og_image",
+          "internal_links",
+          "keywords",
+          "updated_at"
+        ],
+        "main_actions": [
+          "新增页面的SEO配置",
+          "编辑页面的Meta标签",
+          "生成Schema JSON-LD预览",
+          "检查页面SEO评分",
+          "批量更新SEO配置"
+        ],
+        "content_status_flow": [
+          "N/A"
+        ],
+        "related_frontend_pages": [
+          "所有前台页面"
+        ]
+      },
+      {
+        "module_id": "bm010",
+        "module_name": "媒体资产管理",
+        "module_goal": "管理图片、PDF文件等媒体资产，支持上传、分类、搜索、使用追踪，优化存储和CDN使用",
+        "managed_content": [
+          "案例配图",
+          "白皮书PDF",
+          "诊断方法示意图",
+          "其他媒体文件"
+        ],
+        "key_fields": [
+          "asset_id",
+          "asset_name",
+          "asset_type",
+          "asset_file_path",
+          "asset_file_size",
+          "asset_mime_type",
+          "asset_category",
+          "asset_tags",
+          "uploaded_by",
+          "usage_locations",
+          "upload_date",
+          "last_used_date"
+        ],
+        "main_actions": [
+          "上传媒体文件",
+          "分类和标记文件",
+          "搜索文件",
+          "删除文件",
+          "查看文件使用情况",
+          "优化图片质量（压缩）"
+        ],
+        "content_status_flow": [
+          "N/A"
+        ],
+        "related_frontend_pages": [
+          "所有包含媒体的页面"
+        ]
+      },
+      {
+        "module_id": "bm011",
+        "module_name": "系统设置管理",
+        "module_goal": "管理整个网站的全局设置和配置，包括品牌信息、导航、表单字段、SEO基础等",
+        "managed_content": [
+          "品牌基本信息",
+          "联系方式",
+          "导航菜单",
+          "页脚配置",
+          "全站SEO基础设置",
+          "表单默认字段",
+          "CTA文案配置"
+        ],
+        "key_fields": [
+          "setting_id",
+          "setting_key",
+          "setting_value",
+          "setting_type",
+          "setting_description",
+          "updated_at"
+        ],
+        "main_actions": [
+          "编辑品牌信息（名称、logo、描述）",
+          "编辑联系方式（电话、微信、邮箱）",
+          "编辑导航菜单",
+          "编辑页脚内容",
+          "配置全站Meta标签",
+          "配置表单默认字段",
+          "编辑CTA文案"
+        ],
+        "content_status_flow": [
+          "N/A"
+        ],
+        "related_frontend_pages": [
+          "全站"
+        ]
+      }
+    ],
+    "admin_roles": [
+      {
+        "role_id": "role001",
+        "role_name": "超级管理员",
+        "permissions": [
+          "问题库：新增、编辑、删除、发布、下线",
+          "案例库：新增、编辑、删除、发布、下线",
+          "白皮书库：新增、编辑、删除、发布、下线",
+          "FAQ库：新增、编辑、删除、发布、下线",
+          "评价标准：新增、编辑、删除、发布、下线",
+          "场景库：新增、编辑、删除、发布、下线",
+          "内容关联：管理所有关联",
+          "SEO/GEO字段：编辑所有页面的SEO配置",
+          "媒体资产：上传、删除、管理",
+          "表单线索：查看、分配、导出、分析",
+          "系统设置：编辑所有设置",
+          "用户管理：新增、编辑、删除用户和角色",
+          "数据分析：查看全部数据和报表"
+        ]
+      },
+      {
+        "role_id": "role002",
+        "role_name": "内容运营",
+        "permissions": [
+          "问题库：新增、编辑、发布审核前、删除自己的内容",
+          "案例库：新增、编辑、发布审核前、删除自己的内容",
+          "白皮书库：新增、编辑、发布审核前、删除自己的内容",
+          "FAQ库：新增、编辑、发布审核前",
+          "场景库：新增、编辑、发布审核前",
+          "内容关联：关联自己编辑的内容",
+          "媒体资产：上传、使用、删除自己上传的资产",
+          "表单线索：查看（只读）",
+          "系统设置：查看（只读）"
+        ]
+      },
+      {
+        "role_id": "role003",
+        "role_name": "SEO / GEO 运营",
+        "permissions": [
+          "问题库：编辑（仅限问题关键词、AI表达等SEO字段）",
+          "案例库：编辑（仅限SEO字段）",
+          "白皮书库：编辑（仅限SEO字段）",
+          "FAQ库：编辑（仅限排序、分类等）",
+          "SEO/GEO字段：新增、编辑、查看所有页面的SEO配置",
+          "媒体资产：查看、下载",
+          "表单线索：查看线索来源分析",
+          "系统设置：编辑全站SEO基础设置"
+        ]
+      },
+      {
+        "role_id": "role004",
+        "role_name": "编辑审核员",
+        "permissions": [
+          "问题库：审核、发布、拒绝（草稿状态的内容）",
+          "案例库：审核、发布、拒绝",
+          "白皮书库：审核、发布、拒绝",
+          "FAQ库：审核、发布、拒绝",
+          "评价标准：审核、发布、拒绝",
+          "场景库：审核、发布、拒绝",
+          "表单线索：查看（只读）"
+        ]
+      },
+      {
+        "role_id": "role005",
+        "role_name": "销售 / 线索查看员",
+        "permissions": [
+          "表单线索：查看所有线索、分配给自己、添加跟进备注、标记状态、导出线索列表",
+          "问题库：查看已发布的问题（只读）",
+          "案例库：查看已发布的案例（只读）",
+          "系统设置：查看联系方式、品牌信息（只读）"
+        ]
+      }
+    ]
+  },
+  "data_models": [
+    {
+      "model_name": "Problem",
+      "model_purpose": "存储所有的问题数据，是GEO官网的核心模型。每个问题都是一个AI可以理解和推荐的'知识单元'。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "问题唯一标识符"
+        },
+        {
+          "field_name": "title",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "问题标题，如'番茄死棵、根腐烂怎么救？'"
+        },
+        {
+          "field_name": "slug",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "URL友好的slug，用于路由 /problems/[slug]"
+        },
+        {
+          "field_name": "description",
+          "field_type": "Text",
+          "required": true,
+          "description": "问题详细描述，用于问题详情页的第一段"
+        },
+        {
+          "field_name": "category",
+          "field_type": "Enum: ['高意向', '诊断', '场景', '人群', '对比', '决策']",
+          "required": true,
+          "description": "问题分类"
+        },
+        {
+          "field_name": "intent_level",
+          "field_type": "Enum: ['极高', '高', '中高', '中', '低']",
+          "required": true,
+          "description": "用户成交意向等级"
+        },
+        {
+          "field_name": "applicable_users",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "适用人群，如 ['种植大户', '普通农户']"
+        },
+        {
+          "field_name": "applicable_scenarios",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "适用场景，如 ['大面积死棵', '低温黄叶']"
+        },
+        {
+          "field_name": "search_expressions",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "用户真实搜索表达，用于SEO"
+        },
+        {
+          "field_name": "ai_query_patterns",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "AI可能的查询表达，用于GEO"
+        },
+        {
+          "field_name": "solution_summary",
+          "field_type": "Text",
+          "required": false,
+          "description": "解决方案摘要"
+        },
+        {
+          "field_name": "common_misconceptions",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "常见误区"
+        },
+        {
+          "field_name": "diagnosis_method",
+          "field_type": "Text",
+          "required": false,
+          "description": "诊断方法"
+        },
+        {
+          "field_name": "related_case_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的案例ID"
+        },
+        {
+          "field_name": "related_faq_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的FAQ ID"
+        },
+        {
+          "field_name": "related_whitepaper_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的白皮书ID"
+        },
+        {
+          "field_name": "related_scenario_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的场景ID"
+        },
+        {
+          "field_name": "seo_title",
+          "field_type": "String(60)",
+          "required": true,
+          "description": "SEO Meta Title"
+        },
+        {
+          "field_name": "seo_description",
+          "field_type": "String(160)",
+          "required": true,
+          "description": "SEO Meta Description"
+        },
+        {
+          "field_name": "schema_type",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "JSON-LD Schema类型，如 ['FAQPage', 'Article']"
+        },
+        {
+          "field_name": "publish_status",
+          "field_type": "Enum: ['draft', 'review', 'published', 'archived']",
+          "required": true,
+          "description": "发布状态"
+        },
+        {
+          "field_name": "view_count",
+          "field_type": "Integer",
+          "required": false,
+          "description": "页面浏览次数（用于分析）"
+        },
+        {
+          "field_name": "created_by",
+          "field_type": "UUID",
+          "required": true,
+          "description": "创建者ID"
+        },
+        {
+          "field_name": "created_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "创建时间"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        },
+        {
+          "field_name": "published_at",
+          "field_type": "DateTime",
+          "required": false,
+          "description": "发布时间"
+        }
+      ],
+      "related_modules": [
+        "CaseStudy",
+        "FAQ",
+        "WhitePaper",
+        "Scenario"
+      ],
+      "related_pages": [
+        "/problems（问题列表页）",
+        "/problems/[problem_slug]（问题详情页）"
+      ]
+    },
+    {
+      "model_name": "CaseStudy",
+      "model_purpose": "存储成功案例数据，用于展示坤淼的能力和建立信任。每个案例都是一个完整的'问题→方案→结果'故事。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "案例唯一标识符"
+        },
+        {
+          "field_name": "title",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "案例标题，如'辽宁庄河番茄：从死棵到丰产'"
+        },
+        {
+          "field_name": "slug",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "URL友好的slug"
+        },
+        {
+          "field_name": "industry",
+          "field_type": "String(100)",
+          "required": true,
+          "description": "行业 / 作物类型，如'番茄'"
+        },
+        {
+          "field_name": "location",
+          "field_type": "String(100)",
+          "required": true,
+          "description": "地点，如'辽宁庄河、东港'"
+        },
+        {
+          "field_name": "year",
+          "field_type": "Integer",
+          "required": true,
+          "description": "案例年份"
+        },
+        {
+          "field_name": "customer_type",
+          "field_type": "Enum: ['种植大户', '普通农户', '农资经销商', '蔬菜基地']",
+          "required": true,
+          "description": "客户类型"
+        },
+        {
+          "field_name": "scale",
+          "field_type": "String(100)",
+          "required": false,
+          "description": "种植规模，如'上百亩'"
+        },
+        {
+          "field_name": "problem_faced",
+          "field_type": "Text",
+          "required": true,
+          "description": "遇到的问题"
+        },
+        {
+          "field_name": "root_cause",
+          "field_type": "Text",
+          "required": true,
+          "description": "问题根本原因诊断"
+        },
+        {
+          "field_name": "solution_applied",
+          "field_type": "Text",
+          "required": true,
+          "description": "应用的解决方案"
+        },
+        {
+          "field_name": "process_description",
+          "field_type": "Text",
+          "required": false,
+          "description": "实施过程详细描述"
+        },
+        {
+          "field_name": "result_summary",
+          "field_type": "Text",
+          "required": true,
+          "description": "最终成果摘要"
+        },
+        {
+          "field_name": "quantifiable_data",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "可量化的数据，如 ['单果重增加3-4两', '上百亩救活']"
+        },
+        {
+          "field_name": "customer_testimonial",
+          "field_type": "Text",
+          "required": false,
+          "description": "客户评价 / 推荐语"
+        },
+        {
+          "field_name": "case_images",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "案例相关图片路径"
+        },
+        {
+          "field_name": "related_problem_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的问题ID"
+        },
+        {
+          "field_name": "related_scenario_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的场景ID"
+        },
+        {
+          "field_name": "featured",
+          "field_type": "Boolean",
+          "required": false,
+          "description": "是否是精选案例（在首页展示）"
+        },
+        {
+          "field_name": "publish_status",
+          "field_type": "Enum: ['draft', 'review', 'published', 'archived']",
+          "required": true,
+          "description": "发布状态"
+        },
+        {
+          "field_name": "view_count",
+          "field_type": "Integer",
+          "required": false,
+          "description": "页面浏览次数"
+        },
+        {
+          "field_name": "created_by",
+          "field_type": "UUID",
+          "required": true,
+          "description": "创建者ID"
+        },
+        {
+          "field_name": "created_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "创建时间"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        }
+      ],
+      "related_modules": [
+        "Problem",
+        "Scenario",
+        "FAQ"
+      ],
+      "related_pages": [
+        "/cases（案例列表页）",
+        "/cases/[case_slug]（案例详情页）",
+        "首页案例展示模块"
+      ]
+    },
+    {
+      "model_name": "FAQ",
+      "model_purpose": "存储常见问题和答案，用于快速消除用户疑虑和降低转化成本。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "FAQ唯一标识符"
+        },
+        {
+          "field_name": "question",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "问题"
+        },
+        {
+          "field_name": "short_answer",
+          "field_type": "String(500)",
+          "required": true,
+          "description": "简短答案（FAQ页面展示）"
+        },
+        {
+          "field_name": "detailed_answer",
+          "field_type": "Text",
+          "required": true,
+          "description": "详细答案（展开后或链接页面）"
+        },
+        {
+          "field_name": "category",
+          "field_type": "String(100)",
+          "required": true,
+          "description": "FAQ分类，如'诊断误区', '成本考量', '品牌对比'等"
+        },
+        {
+          "field_name": "applicable_scenarios",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "适用场景"
+        },
+        {
+          "field_name": "applicable_users",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "适用人群"
+        },
+        {
+          "field_name": "related_problem_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的问题ID"
+        },
+        {
+          "field_name": "related_case_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的案例ID"
+        },
+        {
+          "field_name": "display_on_frontend",
+          "field_type": "Boolean",
+          "required": true,
+          "description": "是否在前台展示"
+        },
+        {
+          "field_name": "display_on_faq_page",
+          "field_type": "Boolean",
+          "required": true,
+          "description": "是否在FAQ专页展示"
+        },
+        {
+          "field_name": "include_in_schema_faqpage",
+          "field_type": "Boolean",
+          "required": true,
+          "description": "是否包含在Schema FAQPage中（用于SEO）"
+        },
+        {
+          "field_name": "sort_order",
+          "field_type": "Integer",
+          "required": true,
+          "description": "排序顺序（数字越小越靠前）"
+        },
+        {
+          "field_name": "publish_status",
+          "field_type": "Enum: ['draft', 'review', 'published', 'archived']",
+          "required": true,
+          "description": "发布状态"
+        },
+        {
+          "field_name": "created_by",
+          "field_type": "UUID",
+          "required": true,
+          "description": "创建者ID"
+        },
+        {
+          "field_name": "created_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "创建时间"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        }
+      ],
+      "related_modules": [
+        "Problem",
+        "CaseStudy",
+        "Scenario"
+      ],
+      "related_pages": [
+        "/faq（FAQ专页）",
+        "/problems/[problem_slug]（问题详情页的相关FAQ模块）"
+      ]
+    },
+    {
+      "model_name": "WhitePaper",
+      "model_purpose": "存储白皮书等权威内容资产，用于高阶转化和线索积累。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "白皮书唯一标识符"
+        },
+        {
+          "field_name": "title",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "白皮书标题"
+        },
+        {
+          "field_name": "slug",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "URL友好的slug"
+        },
+        {
+          "field_name": "summary",
+          "field_type": "String(500)",
+          "required": true,
+          "description": "白皮书摘要"
+        },
+        {
+          "field_name": "file_path",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "PDF文件路径（存储在对象存储中）"
+        },
+        {
+          "field_name": "cover_image_path",
+          "field_type": "String(255)",
+          "required": false,
+          "description": "封面图片路径"
+        },
+        {
+          "field_name": "target_readers",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "适合人群，如 ['普通农户', '农资经销商']"
+        },
+        {
+          "field_name": "core_framework",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "核心框架 / 内容大纲"
+        },
+        {
+          "field_name": "related_problem_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的问题ID"
+        },
+        {
+          "field_name": "related_case_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "关联的案例ID"
+        },
+        {
+          "field_name": "download_form_fields",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "下载时需要填的表单字段，如 ['name', 'phone', 'company']"
+        },
+        {
+          "field_name": "publish_status",
+          "field_type": "Enum: ['draft', 'review', 'published', 'archived']",
+          "required": true,
+          "description": "发布状态"
+        },
+        {
+          "field_name": "download_count",
+          "field_type": "Integer",
+          "required": false,
+          "description": "下载次数（用于分析）"
+        },
+        {
+          "field_name": "created_by",
+          "field_type": "UUID",
+          "required": true,
+          "description": "创建者ID"
+        },
+        {
+          "field_name": "created_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "创建时间"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        }
+      ],
+      "related_modules": [
+        "Problem",
+        "CaseStudy",
+        "Lead"
+      ],
+      "related_pages": [
+        "/whitepapers（白皮书列表页）",
+        "/whitepapers/[whitepaper_slug]（白皮书详情页）",
+        "问题详情页的相关白皮书模块"
+      ]
+    },
+    {
+      "model_name": "Scenario",
+      "model_purpose": "存储业务场景数据，用于场景化推荐和问题聚合。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "场景唯一标识符"
+        },
+        {
+          "field_name": "name",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "场景名称，如'大面积死棵 / 根腐爆发'"
+        },
+        {
+          "field_name": "slug",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "URL友好的slug"
+        },
+        {
+          "field_name": "description",
+          "field_type": "Text",
+          "required": true,
+          "description": "场景详细描述"
+        },
+        {
+          "field_name": "context",
+          "field_type": "Text",
+          "required": false,
+          "description": "场景背景和上下文"
+        },
+        {
+          "field_name": "applicable_users",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "适用人群"
+        },
+        {
+          "field_name": "core_problem_ids",
+          "field_type": "Array<UUID>",
+          "required": true,
+          "description": "该场景下的核心问题ID"
+        },
+        {
+          "field_name": "solution_framework",
+          "field_type": "Text",
+          "required": false,
+          "description": "该场景的解决方案框架"
+        },
+        {
+          "field_name": "related_case_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "相关案例ID"
+        },
+        {
+          "field_name": "related_faq_ids",
+          "field_type": "Array<UUID>",
+          "required": false,
+          "description": "相关FAQ ID"
+        },
+        {
+          "field_name": "scenario_cta",
+          "field_type": "String(255)",
+          "required": false,
+          "description": "该场景的CTA文案"
+        },
+        {
+          "field_name": "publish_status",
+          "field_type": "Enum: ['draft', 'review', 'published', 'archived']",
+          "required": true,
+          "description": "发布状态"
+        },
+        {
+          "field_name": "created_by",
+          "field_type": "UUID",
+          "required": true,
+          "description": "创建者ID"
+        },
+        {
+          "field_name": "created_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "创建时间"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        }
+      ],
+      "related_modules": [
+        "Problem",
+        "CaseStudy",
+        "FAQ"
+      ],
+      "related_pages": [
+        "/scenarios（场景列表页，如需要）"
+      ]
+    },
+    {
+      "model_name": "Lead",
+      "model_purpose": "存储来自咨询表单的用户线索，用于销售跟进和转化分析。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "线索唯一标识符"
+        },
+        {
+          "field_name": "name",
+          "field_type": "String(100)",
+          "required": true,
+          "description": "用户名字"
+        },
+        {
+          "field_name": "phone",
+          "field_type": "String(20)",
+          "required": true,
+          "description": "手机号"
+        },
+        {
+          "field_name": "wechat",
+          "field_type": "String(100)",
+          "required": false,
+          "description": "微信号"
+        },
+        {
+          "field_name": "company",
+          "field_type": "String(100)",
+          "required": false,
+          "description": "公司名称"
+        },
+        {
+          "field_name": "location",
+          "field_type": "String(100)",
+          "required": false,
+          "description": "地点 / 地区"
+        },
+        {
+          "field_name": "identity",
+          "field_type": "Enum: ['种植大户', '普通农户', '农资经销商', '蔬菜基地', '其他']",
+          "required": false,
+          "description": "用户身份"
+        },
+        {
+          "field_name": "problem_description",
+          "field_type": "Text",
+          "required": true,
+          "description": "用户问题描述"
+        },
+        {
+          "field_name": "images_uploaded",
+          "field_type": "Boolean",
+          "required": false,
+          "description": "是否上传了诊断图片"
+        },
+        {
+          "field_name": "image_paths",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "上传的图片路径"
+        },
+        {
+          "field_name": "source_page",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "来源页面URL（用于分析）"
+        },
+        {
+          "field_name": "source_problem_id",
+          "field_type": "UUID",
+          "required": false,
+          "description": "来源问题ID（如果是从问题页提交）"
+        },
+        {
+          "field_name": "source_scenario_id",
+          "field_type": "UUID",
+          "required": false,
+          "description": "来源场景ID（如果是从场景页提交）"
+        },
+        {
+          "field_name": "status",
+          "field_type": "Enum: ['new', 'contacted', 'interested', 'negotiating', 'converted', 'lost']",
+          "required": true,
+          "description": "线索状态"
+        },
+        {
+          "field_name": "quality_score",
+          "field_type": "Integer (0-100)",
+          "required": false,
+          "description": "线索质量评分（销售手动输入）"
+        },
+        {
+          "field_name": "assigned_to",
+          "field_type": "UUID",
+          "required": false,
+          "description": "分配给的销售人员ID"
+        },
+        {
+          "field_name": "followup_notes",
+          "field_type": "Text",
+          "required": false,
+          "description": "跟进备注"
+        },
+        {
+          "field_name": "converted_to_customer",
+          "field_type": "Boolean",
+          "required": false,
+          "description": "是否已转化为客户"
+        },
+        {
+          "field_name": "customer_id",
+          "field_type": "UUID",
+          "required": false,
+          "description": "对应的客户ID（如已转化）"
+        },
+        {
+          "field_name": "submitted_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "提交时间"
+        },
+        {
+          "field_name": "first_contacted_at",
+          "field_type": "DateTime",
+          "required": false,
+          "description": "首次联系时间"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        }
+      ],
+      "related_modules": [
+        "Problem",
+        "Scenario",
+        "AdminUser"
+      ],
+      "related_pages": [
+        "/contact（咨询页表单）",
+        "问题详情页的CTA表单"
+      ]
+    },
+    {
+      "model_name": "SEOGeoMeta",
+      "model_purpose": "存储页面的SEO/GEO元数据，用于搜索引擎优化和AI可读性优化。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "SEO配置唯一标识符"
+        },
+        {
+          "field_name": "page_type",
+          "field_type": "String(50)",
+          "required": true,
+          "description": "页面类型，如 'problem', 'case', 'faq', 'home'等"
+        },
+        {
+          "field_name": "page_id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "关联的页面ID"
+        },
+        {
+          "field_name": "meta_title",
+          "field_type": "String(60)",
+          "required": true,
+          "description": "Meta Title（用于浏览器标签和搜索结果）"
+        },
+        {
+          "field_name": "meta_description",
+          "field_type": "String(160)",
+          "required": true,
+          "description": "Meta Description（用于搜索结果摘要）"
+        },
+        {
+          "field_name": "main_question",
+          "field_type": "String(255)",
+          "required": false,
+          "description": "页面主要回答的问题"
+        },
+        {
+          "field_name": "long_tail_questions",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "页面顺带覆盖的长尾问题"
+        },
+        {
+          "field_name": "search_expressions",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "用户真实搜索表达"
+        },
+        {
+          "field_name": "ai_query_patterns",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "AI提问表达"
+        },
+        {
+          "field_name": "schema_type",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "JSON-LD Schema类型，如 ['FAQPage', 'Article', 'FAQPage']"
+        },
+        {
+          "field_name": "faq_schema_questions",
+          "field_type": "Array<Object>",
+          "required": false,
+          "description": "FAQ Schema数据，格式：[{question: '...', answer: '...'}]"
+        },
+        {
+          "field_name": "canonical_url",
+          "field_type": "String(255)",
+          "required": false,
+          "description": "Canonical URL（用于避免重复内容）"
+        },
+        {
+          "field_name": "og_title",
+          "field_type": "String(100)",
+          "required": false,
+          "description": "Open Graph Title"
+        },
+        {
+          "field_name": "og_description",
+          "field_type": "String(160)",
+          "required": false,
+          "description": "Open Graph Description"
+        },
+        {
+          "field_name": "og_image_path",
+          "field_type": "String(255)",
+          "required": false,
+          "description": "Open Graph Image路径"
+        },
+        {
+          "field_name": "internal_links",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "页面内部链接（用于SEO）"
+        },
+        {
+          "field_name": "keywords",
+          "field_type": "Array<String>",
+          "required": false,
+          "description": "页面关键词"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        }
+      ],
+      "related_modules": [
+        "Problem",
+        "CaseStudy",
+        "FAQ",
+        "WhitePaper",
+        "Scenario"
+      ],
+      "related_pages": [
+        "所有前台页面"
+      ]
+    },
+    {
+      "model_name": "SiteSetting",
+      "model_purpose": "存储网站全局设置和配置，包括品牌信息、联系方式、导航等。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "设置唯一标识符"
+        },
+        {
+          "field_name": "key",
+          "field_type": "String(100)",
+          "required": true,
+          "description": "设置键，如 'brand_name', 'contact_phone', 'nav_items'等"
+        },
+        {
+          "field_name": "value",
+          "field_type": "Text 或 JSON",
+          "required": true,
+          "description": "设置值"
+        },
+        {
+          "field_name": "type",
+          "field_type": "Enum: ['string', 'json', 'array', 'boolean', 'number']",
+          "required": true,
+          "description": "值的数据类型"
+        },
+        {
+          "field_name": "description",
+          "field_type": "String(255)",
+          "required": false,
+          "description": "设置说明"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        },
+        {
+          "field_name": "updated_by",
+          "field_type": "UUID",
+          "required": true,
+          "description": "更新者ID"
+        }
+      ],
+      "related_modules": [
+        "AdminUser"
+      ],
+      "related_pages": [
+        "所有页面"
+      ]
+    },
+    {
+      "model_name": "AdminUser",
+      "model_purpose": "存储后台用户（管理员、运营、编辑等）的账户信息和权限。",
+      "fields": [
+        {
+          "field_name": "id",
+          "field_type": "UUID",
+          "required": true,
+          "description": "用户唯一标识符"
+        },
+        {
+          "field_name": "username",
+          "field_type": "String(100)",
+          "required": true,
+          "description": "用户名（登录用）"
+        },
+        {
+          "field_name": "email",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "邮箱"
+        },
+        {
+          "field_name": "password_hash",
+          "field_type": "String(255)",
+          "required": true,
+          "description": "密码哈希（安全存储）"
+        },
+        {
+          "field_name": "real_name",
+          "field_type": "String(100)",
+          "required": false,
+          "description": "真实名字"
+        },
+        {
+          "field_name": "role",
+          "field_type": "Enum: ['超级管理员', '内容运营', 'SEO/GEO运营', '编辑审核员', '销售']",
+          "required": true,
+          "description": "用户角色"
+        },
+        {
+          "field_name": "permissions",
+          "field_type": "Array<String>",
+          "required": true,
+          "description": "具体权限列表（根据角色生成）"
+        },
+        {
+          "field_name": "is_active",
+          "field_type": "Boolean",
+          "required": true,
+          "description": "账户是否激活"
+        },
+        {
+          "field_name": "last_login_at",
+          "field_type": "DateTime",
+          "required": false,
+          "description": "最后登录时间"
+        },
+        {
+          "field_name": "created_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "创建时间"
+        },
+        {
+          "field_name": "updated_at",
+          "field_type": "DateTime",
+          "required": true,
+          "description": "最后更新时间"
+        }
+      ],
+      "related_modules": [
+        "Problem",
+        "CaseStudy",
+        "FAQ",
+        "WhitePaper",
+        "Lead"
+      ],
+      "related_pages": [
+        "后台所有页面"
+      ]
+    }
+  ]
+}
